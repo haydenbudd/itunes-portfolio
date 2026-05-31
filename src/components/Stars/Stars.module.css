@@ -1,0 +1,15 @@
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  font-family: "Lucida Grande", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.on {
+  color: #4a4a4a;
+}
+.off {
+  color: #b8b8b8;
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "weddings-new-england",
+    "title": "Weddings — New England",
+    "year": 2024,
+    "category": "Wedding",
+    "description": "Documentary wedding photography across Boston, Providence, and Newport — candid moments and editorial portraits from a decade behind the camera.",
+    "coverImage": "https://picsum.photos/seed/hbwed/800/800",
+    "images": [
+      { "src": "https://picsum.photos/seed/hbwed1/1400/950", "alt": "Ceremony on the coast" },
+      { "src": "https://picsum.photos/seed/hbwed2/1400/950", "alt": "First look" },
+      { "src": "https://picsum.photos/seed/hbwed3/950/1400", "alt": "Bridal portrait" },
+      { "src": "https://picsum.photos/seed/hbwed4/1400/950", "alt": "Reception toast" },
+      { "src": "https://picsum.photos/seed/hbwed5/1400/950", "alt": "Golden hour" },
+      { "src": "https://picsum.photos/seed/hbwed6/950/1400", "alt": "Details" }
+    ]
+  },
+  {
+    "id": "editorial-portraits",
+    "title": "Editorial & Portraits",
+    "year": 2023,
+    "category": "Editorial",
+    "description": "Studio and location portraiture for brands and individuals — controlled light, strong color, and a documentary edge.",
+    "coverImage": "https://picsum.photos/seed/hbport/800/800",
+    "images": [
+      { "src": "https://picsum.photos/seed/hbport1/950/1400", "alt": "Studio portrait" },
+      { "src": "https://picsum.photos/seed/hbport2/1400/950", "alt": "Environmental portrait" },
+      { "src": "https://picsum.photos/seed/hbport3/950/1400", "alt": "Editorial fashion" },
+      { "src": "https://picsum.photos/seed/hbport4/1400/950", "alt": "On location" }
+    ]
+  },
+  {
+    "id": "brand-product",
+    "title": "Brand & Product",
+    "year": 2025,
+    "category": "Commercial",
+    "description": "Product and brand photography for Linemaster and other commercial clients — clean, spec-forward imagery built for marketing and trade.",
+    "coverImage": "https://picsum.photos/seed/hbbrand/800/800",
+    "images": [
+      { "src": "https://picsum.photos/seed/hbbrand1/1400/950", "alt": "Product hero" },
+      { "src": "https://picsum.photos/seed/hbbrand2/1400/950", "alt": "Detail shot" },
+      { "src": "https://picsum.photos/seed/hbbrand3/1400/950", "alt": "In context" },
+      { "src": "https://picsum.photos/seed/hbbrand4/950/1400", "alt": "On set" }
+    ]
+  }
+]

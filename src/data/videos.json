@@ -1,0 +1,35 @@
+[
+  {
+    "id": "newport-wedding-film",
+    "title": "Newport Wedding Film",
+    "client": "Private Client",
+    "year": 2024,
+    "category": "Wedding Film",
+    "description": "A cinematic wedding film shot along the Newport coast — directed, shot, and edited end to end.",
+    "platform": "youtube",
+    "videoId": "aqz-KE-bpKQ",
+    "thumbnail": "https://picsum.photos/seed/hbvid1/960/540"
+  },
+  {
+    "id": "linemaster-brand-reel",
+    "title": "Linemaster Brand Reel",
+    "client": "Linemaster Switch Corp",
+    "year": 2025,
+    "category": "Brand Reel",
+    "description": "A short brand reel for a century-old precision manufacturer — concept, script, and post.",
+    "platform": "vimeo",
+    "videoId": "76979871",
+    "thumbnail": "https://picsum.photos/seed/hbvid2/960/540"
+  },
+  {
+    "id": "editorial-short",
+    "title": "Editorial Short — Field Notes",
+    "client": "Personal",
+    "year": 2023,
+    "category": "Short Film",
+    "description": "A self-directed editorial short exploring craft and place in New England.",
+    "platform": "youtube",
+    "videoId": "ScMzIvxBSi4",
+    "thumbnail": "https://picsum.photos/seed/hbvid3/960/540"
+  }
+]

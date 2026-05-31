@@ -1,0 +1,77 @@
+{
+  "name": "Hayden Budd",
+  "role": "Creative Producer + Project Manager",
+  "location": "Putnam, CT",
+  "tagline": "Social, Brand & Visual Storytelling",
+  "summary": "Marketing creative and project leader with 10+ years across brand, photography, film, and social. I build process from brief through delivery, partnering with cross-functional teams, vendors, and agencies to ship work that earns attention. Former Apple Creative with a 98 NPS; currently the sole marketing creative lead at Linemaster Switch Corporation. PMI Project Management Foundations certified.",
+  "stats": [
+    { "value": "+2,731%", "label": "LinkedIn impressions YoY" },
+    { "value": "445K+", "label": "Total impressions driven" },
+    { "value": "98", "label": "Apple Net Promoter Score" },
+    { "value": "10+", "label": "Years across brand & film" }
+  ],
+  "experience": [
+    {
+      "title": "Marketing & Graphic Design Specialist",
+      "org": "Linemaster Switch Corporation",
+      "span": "2025 – Present",
+      "blurb": "Sole marketing creative lead for a B2B precision manufacturer. Own end-to-end production across social, web, video, and trade marketing — partnering with engineering, sales, and executives to ship under tight deadlines.",
+      "current": true
+    },
+    {
+      "title": "Owner & Lead Creative",
+      "org": "Hayden Budd Photo + Film",
+      "span": "2014 – Present",
+      "blurb": "Wedding and editorial photo + film studio serving New England. End-to-end production for 100+ clients, owning creative direction, vendor coordination, talent direction, and final delivery.",
+      "current": true
+    },
+    {
+      "title": "Specialist & Creative",
+      "org": "Apple",
+      "span": "2017 – 2020",
+      "blurb": "Delivered Today at Apple sessions on creative technology, photography, and video — a 98 Net Promoter Score. Built a peer training program that improved session quality across the store."
+    },
+    {
+      "title": "Design & Multimedia Instructor",
+      "org": "Norwich Technical High School",
+      "span": "2022 – 2025",
+      "blurb": "Built and ran curriculum across visual communications, graphic design, photography, and multimedia for 34+ students a year, growing enrollment 50% year over year."
+    },
+    {
+      "title": "Lead Photographer & Filmmaker",
+      "org": "Willow Photo Co. (Contract)",
+      "span": "2016 – 2024",
+      "blurb": "Led visual storytelling and on-site direction for 50+ premium events; launched and grew the studio's video division from scratch — a 50% increase in bookings within year one."
+    }
+  ],
+  "skills": [
+    "Social Strategy",
+    "Content Production",
+    "Paid Media",
+    "Campaign Management",
+    "Creative Briefs",
+    "Photo Direction",
+    "Film Direction",
+    "Stakeholder Coordination",
+    "Adobe CC",
+    "Final Cut Pro",
+    "DaVinci Resolve",
+    "Keynote"
+  ],
+  "education": [
+    {
+      "title": "Hallmark Institute of Photography",
+      "detail": "Certificate of Professional Photo & Video, #1 in Class, 2016"
+    },
+    {
+      "title": "PMI",
+      "detail": "Project Management Foundations, 2024"
+    }
+  ],
+  "contact": {
+    "email": "jhaydenbudd@gmail.com",
+    "phone": "860.634.7771",
+    "website": "haydenbudd.com",
+    "linkedin": "linkedin.com/in/haydenbudd"
+  }
+}

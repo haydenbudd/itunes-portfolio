@@ -1,0 +1,87 @@
+.app {
+  display: grid;
+  grid-template-rows: var(--titlebar-h) 1fr var(--statusbar-h);
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-areas:
+    "titlebar titlebar"
+    "sidebar  main"
+    "statusbar statusbar";
+  height: 100%;
+  background: var(--itunes-bg);
+}
+
+.titlebar {
+  grid-area: titlebar;
+}
+.sidebar {
+  grid-area: sidebar;
+  min-width: 0;
+}
+.main {
+  grid-area: main;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--itunes-bg);
+  overflow: hidden;
+}
+.statusbar {
+  grid-area: statusbar;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 12px;
+  gap: 12px;
+  background: linear-gradient(to bottom, #e8e5dc, #c8c5bc);
+  border-bottom: 1px solid #8a8780;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  user-select: none;
+}
+.toolbarLeft {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2a2a2a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #555;
+}
+
+.viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  .app {
+    grid-template-rows: var(--titlebar-h) 1fr var(--mobile-tabbar-h);
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "titlebar"
+      "main"
+      "statusbar";
+  }
+  .sidebar {
+    display: contents;
+  }
+  .toolbar {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .toolbarLeft {
+    font-size: 10px;
+  }
+  .toolbarRight {
+    font-size: 10px;
+  }
+}

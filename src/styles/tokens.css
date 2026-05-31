@@ -1,0 +1,109 @@
+:root {
+  --itunes-sidebar: #2a2a2a;
+  --itunes-sidebar-text: #34373c;
+  --itunes-sidebar-header: #8a9198;
+  --itunes-selection: #3d80c4;
+  --itunes-selection-grad-top: #5d9ad8;
+  --itunes-selection-grad-bot: #2d6aaa;
+  --itunes-toolbar: #d8d5cc;
+  --itunes-toolbar-dark: #a5a29a;
+  --itunes-spectrum-bg: #e8e5dc;
+  --itunes-spectrum-bar: #78c259;
+  --itunes-row-alt: #f5f5f5;
+  --itunes-row-border: #e2e2e2;
+  --itunes-text: #1a1a1a;
+  --itunes-text-muted: #777;
+  --itunes-bg: #ffffff;
+  --itunes-statusbar-bg: #e8e5dc;
+  --itunes-focus: #3d80c4;
+
+  --itunes-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI",
+    Helvetica, Arial, sans-serif;
+
+  --titlebar-h: 60px;
+  --statusbar-h: 22px;
+  --sidebar-w: 160px;
+  --mobile-tabbar-h: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--itunes-font);
+  font-size: 12px;
+  color: var(--itunes-text);
+  background: var(--itunes-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: var(--itunes-selection);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.linen {
+  background-color: #d2d2d2;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.012) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(
+      to bottom,
+      #ececec 0%,
+      #dcdcdc 35%,
+      #cacaca 75%,
+      #b6b6b6 100%
+    );
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.linen-dark {
+  background-color: var(--itunes-sidebar);
+  background-image: linear-gradient(to bottom, #313131 0%, #262626 60%, #1e1e1e 100%);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
