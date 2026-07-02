@@ -6,6 +6,10 @@
  * Run: node scripts/fetch-content.mjs
  * Auto-runs as "prebuild" (see package.json).
  *
+ * Resilience: if SANITY_PROJECT_ID is unset, or the fetch fails (e.g. a transient
+ * outage), the script logs and exits 0 so the build proceeds with the committed
+ * JSON (last-known-good content) instead of failing the deploy.
+ *
  * Required env vars (set in .env or Vercel project settings):
  *   SANITY_PROJECT_ID   — your Sanity project ID
  *   SANITY_DATASET      — usually "production"
@@ -44,94 +48,123 @@ const client = createClient({
 });
 
 const builder = imageUrlBuilder(client);
-const urlFor = (source) =>
-  source
-    ? builder.image(source).auto("format").fit("max").width(1400).url()
+
+// Pass the full image object (asset + crop + hotspot) so the editor's crop and
+// focal point are respected. Returns null for missing images.
+const fullImage = (img) =>
+  img ? builder.image(img).auto("format").fit("max").width(1400).url() : null;
+
+// Responsive candidates for lightbox photos — mobile pulls ~600px instead of 1400px.
+const SRCSET_WIDTHS = [600, 900, 1400];
+const imageSrcSet = (img) =>
+  img
+    ? SRCSET_WIDTHS.map(
+        (w) =>
+          `${builder.image(img).auto("format").fit("max").width(w).url()} ${w}w`,
+      ).join(", ")
+    : undefined;
+
+const squareThumb = (img, size = 800) =>
+  img
+    ? builder.image(img).auto("format").fit("crop").width(size).height(size).url()
     : null;
-const thumbFor = (source, size = 800) =>
-  source
-    ? builder.image(source).auto("format").fit("crop").width(size).height(size).url()
+
+const wideThumb = (img, w = 960) =>
+  img
+    ? builder
+        .image(img)
+        .auto("format")
+        .fit("crop")
+        .width(w)
+        .height(Math.round((w * 9) / 16))
+        .url()
     : null;
 
-// ─── Projects ────────────────────────────────────────────────────────────────
-const rawProjects = await client.fetch(
-  `*[_type == "project"] | order(orderRank asc, year desc) {
-    "id": _id,
-    title, client, year, category,
-    "tags": coalesce(tags, []),
-    "coverImage": coverImage.asset,
-    description,
-    link,
-    "rating": coalesce(rating, 3),
-    "plays": coalesce(plays, 0),
-    "duration": coalesce(duration, "3:00")
-  }`,
-);
-const projects = rawProjects.map((p) => ({
-  ...p,
-  coverImage: thumbFor(p.coverImage),
-}));
-writeFileSync(join(DATA_DIR, "projects.json"), JSON.stringify(projects, null, 2));
-console.log(`✓  projects.json  (${projects.length} items)`);
+const write = (name, data) => {
+  writeFileSync(join(DATA_DIR, name), JSON.stringify(data, null, 2));
+};
 
-// ─── Photo Galleries ─────────────────────────────────────────────────────────
-const rawPhotos = await client.fetch(
-  `*[_type == "photoGallery"] | order(orderRank asc, year desc) {
-    "id": _id,
-    title, year, category, description,
-    "coverImage": coverImage.asset,
-    "images": coalesce(images[]{
-      "src": image.asset,
-      "alt": coalesce(alt, "")
-    }, [])
-  }`,
-);
-const photos = rawPhotos.map((g) => ({
-  ...g,
-  coverImage: thumbFor(g.coverImage),
-  images: g.images.map((img) => ({
-    src: urlFor(img.src),
-    alt: img.alt,
-  })),
-}));
-writeFileSync(join(DATA_DIR, "photos.json"), JSON.stringify(photos, null, 2));
-console.log(`✓  photos.json    (${photos.length} galleries)`);
-
-// ─── Videos ──────────────────────────────────────────────────────────────────
-const rawVideos = await client.fetch(
-  `*[_type == "video"] | order(orderRank asc, year desc) {
-    "id": _id,
-    title, client, year, category, description,
-    platform, videoId,
-    "thumbnail": thumbnail.asset
-  }`,
-);
-const videos = rawVideos.map((v) => ({
-  ...v,
-  thumbnail: thumbFor(v.thumbnail, 960) ?? null,
-}));
-writeFileSync(join(DATA_DIR, "videos.json"), JSON.stringify(videos, null, 2));
-console.log(`✓  videos.json    (${videos.length} items)`);
-
-// ─── Profile ─────────────────────────────────────────────────────────────────
-const rawProfile = await client.fetch(
-  `*[_type == "profile"][0] {
-    name, role, location, tagline, summary,
-    "stats": coalesce(stats[]{ value, label }, []),
-    "experience": coalesce(experience[]{ title, org, span, blurb, current }, []),
-    "skills": coalesce(skills, []),
-    "education": coalesce(education[]{ title, detail }, []),
-    "contact": contact{ email, phone, website, linkedin }
-  }`,
-);
-if (rawProfile) {
-  writeFileSync(
-    join(DATA_DIR, "profile.json"),
-    JSON.stringify(rawProfile, null, 2),
+async function main() {
+  // ─── Projects ──────────────────────────────────────────────────────────────
+  const rawProjects = await client.fetch(
+    `*[_type == "project"] | order(orderRank asc, year desc) {
+      "id": _id,
+      title, client, year, category,
+      "tags": coalesce(tags, []),
+      coverImage,
+      description,
+      link,
+      "rating": coalesce(rating, 3),
+      "plays": coalesce(plays, 0),
+      "duration": coalesce(duration, "3:00")
+    }`,
   );
-  console.log("✓  profile.json");
-} else {
-  console.warn("⚠️  No profile document found in Sanity — profile.json unchanged.");
+  write(
+    "projects.json",
+    rawProjects.map((p) => ({ ...p, coverImage: squareThumb(p.coverImage) })),
+  );
+  console.log(`✓  projects.json  (${rawProjects.length} items)`);
+
+  // ─── Photo Galleries ─────────────────────────────────────────────────────────
+  const rawPhotos = await client.fetch(
+    `*[_type == "photoGallery"] | order(orderRank asc, year desc) {
+      "id": _id,
+      title, year, category, description,
+      coverImage,
+      "images": coalesce(images[]{ image, "alt": coalesce(alt, "") }, [])
+    }`,
+  );
+  write(
+    "photos.json",
+    rawPhotos.map((g) => ({
+      ...g,
+      coverImage: squareThumb(g.coverImage),
+      images: g.images.map((img) => ({
+        src: fullImage(img.image),
+        srcSet: imageSrcSet(img.image),
+        alt: img.alt,
+      })),
+    })),
+  );
+  console.log(`✓  photos.json    (${rawPhotos.length} galleries)`);
+
+  // ─── Videos ──────────────────────────────────────────────────────────────────
+  const rawVideos = await client.fetch(
+    `*[_type == "video"] | order(orderRank asc, year desc) {
+      "id": _id,
+      title, client, year, category, description,
+      platform, videoId,
+      thumbnail
+    }`,
+  );
+  write(
+    "videos.json",
+    rawVideos.map((v) => ({ ...v, thumbnail: wideThumb(v.thumbnail) })),
+  );
+  console.log(`✓  videos.json    (${rawVideos.length} items)`);
+
+  // ─── Profile (singleton) ─────────────────────────────────────────────────────
+  const rawProfile = await client.fetch(
+    `*[_type == "profile"][0] {
+      name, role, location, tagline, summary,
+      "stats": coalesce(stats[]{ value, label }, []),
+      "experience": coalesce(experience[]{ title, org, span, blurb, current }, []),
+      "skills": coalesce(skills, []),
+      "education": coalesce(education[]{ title, detail }, []),
+      "contact": contact{ email, phone, website, linkedin }
+    }`,
+  );
+  if (rawProfile) {
+    write("profile.json", rawProfile);
+    console.log("✓  profile.json");
+  } else {
+    console.warn("⚠️  No profile document found — profile.json unchanged.");
+  }
+
+  console.log("✅ Content fetch complete.");
 }
 
-console.log("✅ Content fetch complete.");
+main().catch((err) => {
+  console.error("⚠️  Content fetch failed — keeping committed JSON:\n", err.message);
+  process.exit(0); // resilient: don't fail the deploy on a transient fetch error
+});

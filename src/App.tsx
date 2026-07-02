@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import s from "./App.module.css";
 import projectsData from "./data/projects.json";
 import photosData from "./data/photos.json";
@@ -16,15 +16,30 @@ import { useMediaQuery } from "./hooks/useMediaQuery";
 import { TitleBar } from "./components/TitleBar/TitleBar";
 import { Sidebar } from "./components/Sidebar/Sidebar";
 import { ProjectList } from "./components/ProjectList/ProjectList";
-import { AlbumGrid } from "./components/AlbumGrid/AlbumGrid";
-import { CoverFlow } from "./components/CoverFlow/CoverFlow";
-import { InfoView } from "./components/InfoView/InfoView";
-import { AboutView } from "./components/AboutView/AboutView";
-import { PhotoGrid } from "./components/PhotoGrid/PhotoGrid";
-import { VideoGrid } from "./components/VideoGrid/VideoGrid";
 import { StatusBar } from "./components/StatusBar/StatusBar";
 import { MobileTabBar } from "./components/MobileTabBar/MobileTabBar";
 import { totalDuration } from "./utils/format";
+
+// Secondary views load on demand — List is the initial view, so everything
+// else splits into its own chunk and stays off the critical path.
+const AlbumGrid = lazy(() =>
+  import("./components/AlbumGrid/AlbumGrid").then((m) => ({ default: m.AlbumGrid })),
+);
+const CoverFlow = lazy(() =>
+  import("./components/CoverFlow/CoverFlow").then((m) => ({ default: m.CoverFlow })),
+);
+const InfoView = lazy(() =>
+  import("./components/InfoView/InfoView").then((m) => ({ default: m.InfoView })),
+);
+const AboutView = lazy(() =>
+  import("./components/AboutView/AboutView").then((m) => ({ default: m.AboutView })),
+);
+const PhotoGrid = lazy(() =>
+  import("./components/PhotoGrid/PhotoGrid").then((m) => ({ default: m.PhotoGrid })),
+);
+const VideoGrid = lazy(() =>
+  import("./components/VideoGrid/VideoGrid").then((m) => ({ default: m.VideoGrid })),
+);
 
 const PROJECTS = projectsData as Project[];
 const PHOTOS = photosData as PhotoGallery[];
@@ -138,6 +153,14 @@ export default function App() {
     if (idx >= 0) setFocusedIndex(idx);
   };
 
+  // Switching library/playlist filters changes the visible list — reset the
+  // focused/selected item so the highlight never points past the new list.
+  const handleLibraryChange = (id: string) => {
+    setSelectedLibrary(id);
+    setFocusedIndex(0);
+    setSelectedId(null);
+  };
+
   const effectiveView: ViewMode =
     isNarrow && viewMode === "coverflow" ? "album" : viewMode;
 
@@ -174,7 +197,7 @@ export default function App() {
         <Sidebar
           sections={SECTIONS}
           selectedId={selectedLibrary}
-          onSelect={setSelectedLibrary}
+          onSelect={handleLibraryChange}
           open={mobileSidebarOpen}
           onClose={() => setMobileSidebarOpen(false)}
         />
@@ -186,6 +209,7 @@ export default function App() {
         </div>
 
         <div className={s.viewport}>
+          <Suspense fallback={null}>
           {isProfile && (
             <AboutView mode={selectedLibrary as "about" | "contact"} />
           )}
@@ -226,6 +250,7 @@ export default function App() {
           {!isProfile && !isMedia && effectiveView === "info" && (
             <InfoView project={focused} />
           )}
+          </Suspense>
         </div>
       </main>
 

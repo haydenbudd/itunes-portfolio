@@ -23,7 +23,13 @@ export function CoverArt({ project, size = 180, rounded = false }: CoverArtProps
   return (
     <div className={s.cover} style={style} data-cover-id={project.id}>
       {project.coverImage ? (
-        <img src={project.coverImage} alt={project.title} draggable={false} />
+        <img
+          src={project.coverImage}
+          alt={project.title}
+          draggable={false}
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
         <>
           <div

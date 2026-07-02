@@ -21,32 +21,30 @@ export function TitleBar({
 }: TitleBarProps) {
   const [volume, setVolume] = useState(0.5);
   const sliderRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef(false);
+  // Rect is cached for the duration of a drag: null means "not dragging",
+  // and it avoids a forced layout read on every pointermove.
+  const dragRectRef = useRef<DOMRect | null>(null);
 
-  const setVolumeFromClientX = (clientX: number) => {
-    const el = sliderRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const ratio = Math.max(
-      0,
-      Math.min(1, (clientX - rect.left) / rect.width),
-    );
+  const setVolumeFromClientX = (clientX: number, rect: DOMRect) => {
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     setVolume(ratio);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = sliderRef.current;
+    if (!el) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    draggingRef.current = true;
-    setVolumeFromClientX(e.clientX);
+    dragRectRef.current = el.getBoundingClientRect();
+    setVolumeFromClientX(e.clientX, dragRectRef.current);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current) return;
-    setVolumeFromClientX(e.clientX);
+    if (!dragRectRef.current) return;
+    setVolumeFromClientX(e.clientX, dragRectRef.current);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    draggingRef.current = false;
+    dragRectRef.current = null;
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {

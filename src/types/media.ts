@@ -6,6 +6,8 @@
 export interface PhotoImage {
   src: string;
   alt: string;
+  /** Optional responsive candidates (emitted by the Sanity fetch script). */
+  srcSet?: string;
   width?: number;
   height?: number;
 }
@@ -49,7 +51,7 @@ export function videoEmbedUrl(video: Video): string {
   if (video.platform === "vimeo") {
     return `https://player.vimeo.com/video/${video.videoId}?byline=0&portrait=0`;
   }
-  return `https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1`;
+  return `https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1`;
 }
 
 /** Derive a thumbnail when none is provided (YouTube only; else null). */

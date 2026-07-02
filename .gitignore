@@ -30,7 +30,3 @@ dist-ssr
 # Sanity Studio build output
 studio/dist
 studio/.sanity
-
-# Stray duplicates (clean up from project root)
-"node_modules 2"
-"package-lock 2.json"
